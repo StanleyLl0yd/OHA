@@ -105,7 +105,7 @@ jobs:
       # #40 has NOT cleared distribution of bundled proprietary runtime DLLs.
       - name: Upload private Windows executable preview
         if: ${{ github.event.repository.private == true }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oha-m0-private-winui-x64-${{ github.sha }}
           path: |
@@ -116,7 +116,7 @@ jobs:
           retention-days: 7
       - name: Upload public Windows metadata only
         if: ${{ github.event.repository.private != true }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oha-m0-public-winui-inventory-${{ github.sha }}
           path: |
@@ -180,7 +180,7 @@ jobs:
           python3 tools/preview_inventory.py --root "$unpacked" --platform macos --commit "$GITHUB_SHA" --checksums "$RUNNER_TEMP/OHA-M0-macOS-SHA256SUMS.txt" --output "$RUNNER_TEMP/OHA-M0-macOS-inventory.json"
       - name: Upload private macOS executable preview
         if: ${{ github.event.repository.private == true }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oha-m0-private-macos-${{ matrix.os }}-${{ github.sha }}
           path: |
@@ -191,7 +191,7 @@ jobs:
           retention-days: 7
       - name: Upload public macOS metadata only
         if: ${{ github.event.repository.private != true }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oha-m0-public-macos-inventory-${{ matrix.os }}-${{ github.sha }}
           path: |
